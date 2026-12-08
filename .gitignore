@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# Block all data by default. This repository holds code only.
+# Participant-level data, intermediate files and model outputs stay local.
+# ---------------------------------------------------------------------------
+
+# Tabular and binary data
+*.csv
+*.tsv
+*.npy
+*.npz
+*.mat
+*.parquet
+*.pkl
+*.h5
+
+# Logs and scratch
+*.log
+timeseries_*/
+work_phase2/
+derivatives/
+
+# Neuroimaging volumes (blocked by default; masks are allow-listed below)
+*.nii
+*.nii.gz
+*.gii
+
+# Notebook outputs and checkpoints
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# Environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.python-version
+
+# OS and editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local configuration (never commit real paths)
+config.yaml
+config.yml
+
+# ---------------------------------------------------------------------------
+# Allow-list: ROI and seed masks are spatial definitions in MNI space and
+# contain no participant data, so they are kept for reproducibility.
+# ---------------------------------------------------------------------------
+!masks/
+!masks/**
+!masks/**/*.nii
+!masks/**/*.nii.gz

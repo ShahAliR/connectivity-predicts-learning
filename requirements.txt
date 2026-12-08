@@ -1,0 +1,21 @@
+# Python analysis environment for the resting-state connectivity prediction pipeline.
+# Tested on Python 3.13.13.
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Preprocessing and denoising were done outside Python and are not installable here:
+#   fMRIPrep 24.1.1   (run via Docker, see 00_fMRIPrep_parallel_phase2.sh)
+#   CONN toolbox 25.a (MATLAB)
+#   SPM 12            (MATLAB)
+#   MATLAB R2025a     (25.1.0.2943329)
+
+julearn==0.3.5
+scikit-learn==1.8.0
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+statsmodels==0.14.6
+nibabel==5.4.2
+matplotlib==3.11.1
+nilearn==0.10.4
